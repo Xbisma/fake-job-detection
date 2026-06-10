@@ -22,7 +22,7 @@ def _ensure_nltk() -> None:
     global _NLTK_READY
     if _NLTK_READY:
         return
-    import nltk
+    import nltk # type: ignore
 
     packages = ["punkt", "punkt_tab", "stopwords", "wordnet", "omw-1.4"]
     for pkg in packages:
@@ -67,7 +67,7 @@ def remove_stopwords(text: str) -> str:
         Text without stopwords.
     """
     _ensure_nltk()
-    from nltk.corpus import stopwords
+    from nltk.corpus import stopwords # type: ignore
 
     stops = set(stopwords.words("english"))
     words = text.split()
@@ -85,7 +85,7 @@ def tokenize_text(text: str) -> List[str]:
         List of tokens.
     """
     _ensure_nltk()
-    from nltk.tokenize import word_tokenize
+    from nltk.tokenize import word_tokenize # type: ignore
 
     return word_tokenize(text)
 
@@ -101,8 +101,8 @@ def lemmatize_text(text: str) -> str:
         Lemmatized text as space-separated string.
     """
     _ensure_nltk()
-    from nltk.stem import WordNetLemmatizer
-    from nltk.tokenize import word_tokenize
+    from nltk.stem import WordNetLemmatizer # type: ignore
+    from nltk.tokenize import word_tokenize # type: ignore
 
     lemmatizer = WordNetLemmatizer()
     tokens = word_tokenize(text)
@@ -120,8 +120,8 @@ def stem_text(text: str) -> str:
         Stemmed text.
     """
     _ensure_nltk()
-    from nltk.stem import PorterStemmer
-    from nltk.tokenize import word_tokenize
+    from nltk.stem import PorterStemmer # type: ignore
+    from nltk.tokenize import word_tokenize # type: ignore
 
     stemmer = PorterStemmer()
     tokens = word_tokenize(text)

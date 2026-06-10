@@ -90,13 +90,13 @@ def check_missing_company(company_name: str, company_profile: str = "") -> Dict:
     name = str(company_name or "").strip()
     profile = str(company_profile or "").strip()
 
-    if len(name) < 2 or name.lower() in ("n/a", "na", "unknown", "confidential"):
+    if len(name) < 5 or name.lower() in ("n/a", "na", "unknown", "confidential"):
         return {
             "flag": True,
             "severity": "medium",
             "message": "Missing or vague company name.",
         }
-    if len(profile) < 20 and len(name) < 5:
+    if len(profile) < 50 and len(name) < 5:
         return {
             "flag": True,
             "severity": "medium",
@@ -117,19 +117,19 @@ def check_unrealistic_salary(salary_str: str, job_title: str = "") -> Dict:
         Risk assessment dict.
     """
     min_sal, max_sal = parse_salary_value(salary_str)
-    if max_sal > 200000 and "intern" in str(job_title).lower():
+    if max_sal > 25000 and "intern" in str(job_title).lower():
         return {
             "flag": True,
             "severity": "high",
             "message": f"Unrealistic salary (${max_sal:,.0f}) for intern-level role.",
         }
-    if max_sal > 500000:
+    if max_sal > 200000:
         return {
             "flag": True,
             "severity": "medium",
             "message": f"Extremely high salary (${max_sal:,.0f}) — verify legitimacy.",
         }
-    if min_sal > 0 and max_sal < 10000 and min_sal == max_sal:
+    if min_sal > 0 and max_sal < 50000 and min_sal == max_sal:
         return {
             "flag": True,
             "severity": "low",
